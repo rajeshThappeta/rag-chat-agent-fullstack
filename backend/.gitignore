@@ -1,0 +1,14 @@
+node_modules
+.env
+Articles_for_Ingestion
+teaching-plan-of-chat.md
+API-TESTING-GUIDE.md
+
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Other environment files (keep the example)
+.env.*
+!.env.example

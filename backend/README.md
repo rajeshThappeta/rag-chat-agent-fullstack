@@ -16,7 +16,12 @@ Node/Express backend demonstrating AI integration patterns on local Ollama model
    ollama pull qwen3:4b
    ollama pull qwen3-embedding:4b
    ```
-2. Install dependencies: `npm install`
+2. Clone the repository and install the backend dependencies:
+   ```bash
+   git clone https://github.com/rajeshThappeta/rag-chat-agent-fullstack.git
+   cd rag-chat-agent-fullstack/backend
+   npm install
+   ```
 3. Copy `.env.example` to `.env` and fill in your values.
 4. In MongoDB Atlas, create a Vector Search index named `article_vector_index` on the `chunks` collection:
    ```json
@@ -29,11 +34,15 @@ Node/Express backend demonstrating AI integration patterns on local Ollama model
    ```
 5. Start the server: `npm start`
 
-## Branches
+## Step-by-step branches
 
-`main` holds the complete project. The other branches are checkpoints, each building on the previous one:
+This folder holds the complete backend. The feature-by-feature checkpoints are branches of the backend-only repository, [rag-chat-agent-api](https://github.com/rajeshThappeta/rag-chat-agent-api):
 
 `baseline` > `rag-ingestion` > `rag-retrieval` > `rag-file-upload` > `conversation-rag` > `tool-calling` > `agent-branch`
+
+## Frontend
+
+The React app is in the [`frontend`](../frontend) folder. From there, run `npm install` and then `npm run dev`.
 
 ---
 

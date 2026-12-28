@@ -1,5 +1,4 @@
 import { NavLink } from "react-router";
-import LogoutButton from "./LogoutButton.jsx";
 
 const links = [
   { to: "/ingest", label: "Ingest" },
@@ -24,7 +23,12 @@ export default function Navbar() {
             {label}
           </NavLink>
         ))}
-        <LogoutButton />
+        <button
+          type="button"
+          className="cursor-pointer rounded bg-white px-3 py-1 font-medium text-brand hover:bg-gray-100"
+        >
+          Logout
+        </button>
       </nav>
     </header>
   );

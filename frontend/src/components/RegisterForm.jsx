@@ -84,6 +84,7 @@ export default function RegisterForm() {
           />
           <ErrorAlert message={errors.password?.message} />
         </div>
+        <ErrorAlert message={error} />
         <button type="submit" className="btn w-full">
           { loading ? "Registering..." : "Register" }
         </button>

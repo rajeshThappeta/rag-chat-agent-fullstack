@@ -6,11 +6,29 @@ import { agentRouter } from "./api/agent.router.js";
 import { authRouter } from "./api/auth.router.js";
 import { requireAuth } from "./middlewares/auth.middleware.js";
 import cookieParser from "cookie-parser";
+import cors from 'cors'
+
+
 config();
 const app = express();
+
+// config cors
+app.use(cors({
+  origin:"http://localhost:5173",
+  credentials:true
+}))
+
 // body parser middleware
 app.use(express.json());
 app.use(cookieParser());
+
+
+
+
+
+
+
+
 // public auth routes
 app.use("/api/auth", authRouter);
 // article router integration
@@ -46,3 +64,6 @@ app.use((err, req, res, next) => {
     }),
   });
 })
+
+
+

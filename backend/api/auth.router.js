@@ -57,3 +57,4 @@ authRouter.post("/logout", (req, res) => {
 authRouter.get("/me", requireAuth, (req, res) => {
   res.json({ success: true, user: req.user });
 });
+

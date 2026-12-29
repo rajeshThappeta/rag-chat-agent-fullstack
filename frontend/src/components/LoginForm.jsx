@@ -1,35 +1,49 @@
-import { useForm } from 'react-hook-form'
-import { Link, useLocation, useNavigate } from 'react-router'
-import { useAuthStore } from '../stores/authStore.js'
-import ErrorAlert from './ErrorAlert.jsx'
+import { useForm } from "react-hook-form";
+import { Link, useLocation, useNavigate } from "react-router";
+import { useAuthStore } from "../stores/authStore.js";
+import ErrorAlert from "./ErrorAlert.jsx";
 
 export default function LoginForm() {
-  const login = useAuthStore((state) => state.login)
-  const navigate = useNavigate()
-  const { state } = useLocation()
+  const login = useAuthStore((state) => state.login);
+  const loading = useAuthStore((state) => state.loading);
+  const error = useAuthStore((state) => state.error);
+  const navigate = useNavigate();
+  const { state } = useLocation();
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm()
+  } = useForm();
 
-  const onSubmit = (data) => {
-    login(data)
-    navigate('/ingest')
-  }
+  const onSubmit = async (credentials) => {
+    const status = await login(credentials);
+    console.log("status", status);
+    if (status === true) {
+      //naviate to /ingest
+      navigate("/ingest");
+    }
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="card w-full max-w-sm space-y-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className="card w-full max-w-sm space-y-4"
+      >
         <h1 className="text-2xl font-semibold text-brand">Sign in</h1>
-        {state?.registered && <p className="text-sm text-gray-700">Account created. Please sign in.</p>}
+        {state?.registered && (
+          <p className="text-sm text-gray-700">
+            Account created. Please sign in.
+          </p>
+        )}
         <div>
           <input
             type="email"
             placeholder="Email"
             aria-label="Email"
             className="input"
-            {...register('email', { required: 'Email is required' })}
+            {...register("email", { required: "Email is required" })}
           />
           <ErrorAlert message={errors.email?.message} />
         </div>
@@ -39,15 +53,24 @@ export default function LoginForm() {
             placeholder="Password"
             aria-label="Password"
             className="input"
-            {...register('password', { required: 'Password is required' })}
+            {...register("password", { required: "Password is required" })}
           />
           <ErrorAlert message={errors.password?.message} />
         </div>
-        <button type="submit" className="btn w-full">Login</button>
+
+        {/* Server or network error */}
+        <ErrorAlert message={error} />
+
+        <button type="submit" className="btn w-full">
+          {loading ? "Signing in...." : "Login"}
+        </button>
         <p className="text-center text-sm">
-          New user? <Link to="/register" className="text-brand underline">Register</Link>
+          New user?{" "}
+          <Link to="/register" className="text-brand underline">
+            Register
+          </Link>
         </p>
       </form>
     </div>
-  )
+  );
 }

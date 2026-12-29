@@ -9,7 +9,8 @@ export const authRouter = express.Router();
 const cookieOptions = {
   httpOnly: true, // JavaScript in the browser cannot read this cookie
   sameSite: "lax",
-  secure: process.env.NODE_ENV === "production",
+  //secure: process.env.NODE_ENV === "production",
+  secure :true,
   maxAge: 24 * 60 * 60 * 1000, // 1 day
 };
 
@@ -33,6 +34,11 @@ authRouter.post("/register", async (req, res) => {
   res.status(201).json({ success: true, user: { id: user._id, name, email: user.email } });
 });
 
+
+
+
+
+
 // Login
 authRouter.post("/login", async (req, res) => {
   const { email, password } = req.body;
@@ -46,6 +52,11 @@ authRouter.post("/login", async (req, res) => {
   res.cookie("token", token, cookieOptions);
   res.json({ success: true, user: { id: user._id, name: user.name, email: user.email } });
 });
+
+
+
+
+
 
 // Logout
 authRouter.post("/logout", (req, res) => {

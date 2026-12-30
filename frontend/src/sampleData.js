@@ -1,5 +1,28 @@
 // Hard-coded data used until the backend is connected
-export const sampleArticleId = '6b2b52a0c4f1a2b3c4d5e6f7'
+// Same fields as the API: the list uses preview, a single article uses content
+export const sampleArticles = [
+  {
+    _id: '6b2b52a0c4f1a2b3c4d5e6f7',
+    title: 'JavaScript Closures',
+    preview: 'A closure lets a function keep access to the variables of its outer scope, even after the ...',
+    content:
+      'A closure lets a function keep access to the variables of its outer scope, even after the outer function has returned. Closures are commonly used for data privacy and callbacks.',
+  },
+  {
+    _id: '6b2b52a0c4f1a2b3c4d5e6f8',
+    title: 'Intermittent Fasting',
+    preview: 'Intermittent fasting is an eating pattern that cycles between periods of fasting and ...',
+    content:
+      'Intermittent fasting is an eating pattern that cycles between periods of fasting and eating. Common methods include the 16/8 method and the 5:2 diet.',
+  },
+  {
+    _id: '6b2b52a0c4f1a2b3c4d5e6f9',
+    title: 'React Hooks',
+    preview: 'Hooks let function components use state and other React features. useState stores a value ...',
+    content:
+      'Hooks let function components use state and other React features. useState stores a value and useEffect runs code after rendering.',
+  },
+]
 
 export const sampleSearchResult = {
   answer:

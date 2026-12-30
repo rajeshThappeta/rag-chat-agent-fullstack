@@ -26,7 +26,7 @@ export default function ChatWindow() {
       <h1 className="text-xl font-semibold text-brand">Chat with an article</h1>
       {!articleId && (
         <p className="text-sm text-gray-700">
-          <Link to="/ingest" className="text-brand underline">Add an article</Link> first.
+          <Link to="/articles" className="text-brand underline">Open an article</Link> first.
         </p>
       )}
       <MessageList messages={messages} />

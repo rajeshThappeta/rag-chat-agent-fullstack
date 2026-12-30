@@ -19,8 +19,8 @@ export default function LoginForm() {
     const status = await login(credentials);
     console.log("status", status);
     if (status === true) {
-      //naviate to /ingest
-      navigate("/ingest");
+      //navigate to /articles
+      navigate("/articles");
     }
   };
 

@@ -24,12 +24,16 @@ const llm = new ChatOllama({
   temperature: 0,
 });
 
-//Injestion
+//Ingestion
 articleRouter.post("/", async (req, res) => {
   //get article from req
   let { title, content } = req.body;
   //save aritcle in article collection
-  let newArticle = await ArticleModel.create({ title, content });
+  let newArticle = await ArticleModel.create({
+    userId: req.user.id,
+    title,
+    content,
+  });
   //get list of chunks of article
   let chunksList = await splitArticleToChunks(content);
   //get list of embeddings & chunks
@@ -46,6 +50,47 @@ articleRouter.post("/", async (req, res) => {
     message: "Article created",
     data: { articleId: newArticle._id, chunkCount: result.length },
   });
+});
+
+//List the logged-in user's articles
+articleRouter.get("/", async (req, res) => {
+  const articles = await ArticleModel.find({ userId: req.user.id })
+    .sort({ createdAt: -1 })
+    .lean();
+
+  res.status(200).json({
+    success: true,
+    message: articles.map(({ _id, title, content }) => ({
+      _id,
+      title,
+      // first 100 words of the content
+      preview: content.split(/\s+/).slice(0, 100).join(" "),
+    })),
+  });
+});
+
+//Read one article
+articleRouter.get("/:articleId", async (req, res) => {
+  const { articleId } = req.params;
+  if (!Types.ObjectId.isValid(articleId)) {
+    const error = new Error("Invalid article ID");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // Another user's article is reported as not found
+  const article = await ArticleModel.findOne(
+    { _id: articleId, userId: req.user.id },
+    "title content",
+  ).lean();
+
+  if (!article) {
+    const error = new Error("Article not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  res.status(200).json({ success: true, data: article });
 });
 
 //Retrieval & Generation
@@ -141,6 +186,7 @@ articleRouter.post(
 
     // Store the original extracted article content.
     const newArticle = await ArticleModel.create({
+      userId: req.user.id,
       title,
       content,
     });

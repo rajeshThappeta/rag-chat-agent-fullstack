@@ -16,7 +16,7 @@ export default function SearchPanel() {
         <p className="text-sm text-gray-500">Article: {articleId}</p>
       ) : (
         <p className="text-sm text-gray-700">
-          <Link to="/ingest" className="text-brand underline">Add an article</Link> first.
+          <Link to="/articles" className="text-brand underline">Open an article</Link> first.
         </p>
       )}
       <QueryInput

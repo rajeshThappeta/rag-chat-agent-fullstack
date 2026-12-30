@@ -3,7 +3,7 @@ import { useAuthStore } from "../stores/authStore";
 import {useNavigate} from 'react-router'
 
 const links = [
-  { to: "/ingest", label: "Ingest" },
+  { to: "/articles", label: "Articles" },
   { to: "/search", label: "Search" },
   { to: "/chat", label: "Chat" },
   { to: "/research", label: "Research" },

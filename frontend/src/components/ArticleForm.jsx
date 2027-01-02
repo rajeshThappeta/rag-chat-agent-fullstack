@@ -1,7 +1,11 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import ErrorAlert from './ErrorAlert.jsx'
 
 export default function ArticleForm({ onSave }) {
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
   const {
     register,
     handleSubmit,
@@ -9,9 +13,32 @@ export default function ArticleForm({ onSave }) {
     formState: { errors },
   } = useForm()
 
-  const onSubmit = (data) => {
-    onSave(data)
-    reset()
+  const onSubmit = async (article) => {
+    setLoading(true)
+    setError('')
+
+    try {
+      const res = await fetch('http://localhost:5001/api/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(article),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        setError(data.message)
+        return
+      }
+
+      reset()
+      onSave()
+    } catch (err) {
+      setError('Cant reach the server, Plz try again')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -36,7 +63,10 @@ export default function ArticleForm({ onSave }) {
         />
         <ErrorAlert message={errors.content?.message} />
       </div>
-      <button type="submit" className="btn w-full">Add article</button>
+      <ErrorAlert message={error} />
+      <button type="submit" disabled={loading} className="btn w-full">
+        {loading ? 'Saving article.....' : 'Add article'}
+      </button>
     </form>
   )
 }

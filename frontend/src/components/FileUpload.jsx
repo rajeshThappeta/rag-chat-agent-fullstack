@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import ErrorAlert from './ErrorAlert.jsx'
 
@@ -5,6 +6,9 @@ const MAX_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['application/pdf', 'text/plain']
 
 export default function FileUpload({ onSave }) {
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
   const {
     register,
     handleSubmit,
@@ -12,9 +16,36 @@ export default function FileUpload({ onSave }) {
     formState: { errors },
   } = useForm()
 
-  const onSubmit = (data) => {
-    onSave(data)
-    reset()
+  const onSubmit = async ({ title, file }) => {
+    setLoading(true)
+    setError('')
+
+    try {
+      // Files are sent as FormData. The browser sets the Content-Type header itself
+      const formData = new FormData()
+      formData.append('title', title)
+      formData.append('file', file[0])
+
+      const res = await fetch('http://localhost:5001/api/articles/upload', {
+        method: 'POST',
+        credentials: 'include',
+        body: formData,
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        setError(data.message)
+        return
+      }
+
+      reset()
+      onSave()
+    } catch (err) {
+      setError('Cant reach the server, Plz try again')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -45,7 +76,10 @@ export default function FileUpload({ onSave }) {
         />
         <ErrorAlert message={errors.file?.message} />
       </div>
-      <button type="submit" className="btn w-full">Upload</button>
+      <ErrorAlert message={error} />
+      <button type="submit" disabled={loading} className="btn w-full">
+        {loading ? 'Uploading.....' : 'Upload'}
+      </button>
       <p className="text-sm text-gray-500">Max 5 MB, one file</p>
     </form>
   )
